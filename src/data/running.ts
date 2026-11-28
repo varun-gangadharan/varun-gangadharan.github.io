@@ -10,6 +10,13 @@
 
 import generated from './running.generated.json'
 
+/**
+ * Strava profile. A plain https link: on phones with the Strava app installed
+ * it opens in the app (universal link), everywhere else on the web. The follow
+ * links stay hidden while this is empty.
+ */
+export const STRAVA_URL = 'https://www.strava.com/athletes/128746829'
+
 export type Distance = 'Mile' | '5K' | '10K' | 'Half' | 'Marathon' | 'Relay'
 
 /** Display order for the PR board and filters. */

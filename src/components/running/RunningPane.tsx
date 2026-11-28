@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { DISTANCES, personalBests, raceDeltas, races, roadAhead, stats } from '../../data/running'
+import { DISTANCES, STRAVA_URL, personalBests, raceDeltas, races, roadAhead, stats } from '../../data/running'
 import type { Distance } from '../../data/running'
 import { centerOf } from '../../hooks/circularWipe'
 import type { Point } from '../../hooks/circularWipe'
@@ -241,6 +241,13 @@ export default function RunningPane({ onClose }: { onClose: (from?: Point) => vo
             , an MCP server I built on my own run data. Seven races in, from a 6.8-mile relay leg to two marathons.
             Now chasing a sub-3 marathon, then a Boston qualifier.
           </p>
+          {STRAVA_URL && (
+            <a href={STRAVA_URL} target="_blank" rel="noopener noreferrer" data-arrow className={styles.follow}>
+              <span className={styles.followDot} aria-hidden="true" />
+              Follow along on Strava
+              <LinkArrow />
+            </a>
+          )}
 
           <dl className={styles.stats}>
             <div>
@@ -290,7 +297,18 @@ export default function RunningPane({ onClose }: { onClose: (from?: Point) => vo
         <FinishLine />
 
         <footer className={styles.paneFooter}>
-          <p>Data from Garmin and Strava · Updated {stats.updated}</p>
+          <p>
+            Data from Garmin · Updated {stats.updated}
+            {STRAVA_URL && (
+              <>
+                {' · '}
+                <a href={STRAVA_URL} target="_blank" rel="noopener noreferrer" data-arrow className={styles.footerLink}>
+                  Strava
+                  <LinkArrow />
+                </a>
+              </>
+            )}
+          </p>
           <button className={styles.back} onClick={close}>
             <span className={styles.backArrow} aria-hidden="true">←</span>
             Back to work
