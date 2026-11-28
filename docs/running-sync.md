@@ -10,11 +10,23 @@ their Garmin token refreshes can log each other out.
 
 ## Steps
 
-1. **Repo**: clone it, or `git pull` if it's already there. `git push` to
-   `origin main` must work without a prompt (HTTPS with the macOS keychain, or
-   SSH).
+1. **Repo**: make a clone used only by the job, **outside** `~/Desktop`,
+   `~/Documents` and `~/Downloads`. macOS privacy controls block launchd jobs
+   from reading those folders, and the run fails with "Operation not
+   permitted". `git push` to `origin main` must work without a prompt (HTTPS
+   with the macOS keychain, or SSH).
 
-2. **uv**: `brew install uv` (the sync pins `garminconnect==0.3.2` through uv,
+   ```bash
+   git clone https://github.com/varun-gangadharan/varun-gangadharan.github.io.git ~/.running-sync/portfolio
+   cd ~/.running-sync/portfolio
+   ```
+
+   The job fast-forwards this clone to `origin/main` before each run, so it
+   stays current while you work in your usual checkout. Run the steps below
+   from this clone.
+
+2. **uv**: `brew install uv` or the standalone installer (`~/.local/bin`); the
+   script looks in both. (The sync pins `garminconnect==0.3.2` through uv,
    so nothing else needs installing).
 
 3. **Garmin login**: the sync reuses the Garmin MCP connector's token store at
@@ -50,6 +62,7 @@ their Garmin token refreshes can log each other out.
 
 ## How the job behaves
 
+- First fast-forwards `main` to `origin/main` (only if the checkout is clean).
 - Commits only `src/data/running.generated.json`, and only when it changed.
 - Skips committing if the checkout isn't on `main`, or if local `main` and
   `origin/main` differ, so it never pushes unrelated work.
