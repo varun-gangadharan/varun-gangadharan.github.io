@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hero intro — compare</title>
+    <!-- Local-only comparison page (not part of the build): plays both hero
+         intros side by side. Run `npm run dev`, then open /compare.html. -->
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        font: 12px/1.4 ui-monospace, Menlo, monospace;
+        background: #070707;
+        color: #ccc;
+        padding: 16px;
+        min-height: 100vh;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      header h1 { font-size: 12px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; margin-right: auto; }
+      button {
+        font: inherit;
+        color: #eee;
+        background: #161616;
+        border: 1px solid #333;
+        padding: 8px 14px;
+        cursor: pointer;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+      }
+      button:hover { border-color: #D98AA7; }
+      button[aria-pressed="true"] { border-color: #D98AA7; color: #D98AA7; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      figure { display: grid; gap: 8px; }
+      figcaption { letter-spacing: .1em; text-transform: uppercase; color: #888; }
+      figcaption b { color: #D98AA7; font-weight: 400; }
+      .frame { position: relative; overflow: hidden; border: 1px solid #222; background: #000; }
+      .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+      .phone .frame { max-width: 390px; margin: 0 auto; width: 100%; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Hero intro · side by side</h1>
+      <button data-mode="desktop" aria-pressed="true">Desktop</button>
+      <button data-mode="phone" aria-pressed="false">Phone</button>
+      <button id="replay">↻ Replay both</button>
+    </header>
+
+    <div class="grid" id="grid">
+      <figure>
+        <figcaption><b>A</b> · Compile — glyphs resolve into the serif</figcaption>
+        <div class="frame"><iframe data-src="/?intro=compile" title="Compile intro"></iframe></div>
+      </figure>
+      <figure>
+        <figcaption><b>B</b> · Undo — typo, ⌘Z rewind, retype</figcaption>
+        <div class="frame"><iframe data-src="/?intro=undo" title="Undo intro"></iframe></div>
+      </figure>
+    </div>
+
+    <script>
+      const sizes = { desktop: [1280, 800], phone: [390, 844] };
+      let mode = 'desktop';
+      const frames = [...document.querySelectorAll('.frame')];
+      const iframes = frames.map((f) => f.querySelector('iframe'));
+
+      // Render each page at a real device size, then scale it to fit the column.
+      function layout() {
+        const [w, h] = sizes[mode];
+        document.getElementById('grid').className = 'grid ' + mode;
+        frames.forEach((frame, i) => {
+          const scale = frame.clientWidth / w;
+          frame.style.height = h * scale + 'px';
+          Object.assign(iframes[i].style, { width: w + 'px', height: h + 'px', transform: `scale(${scale})` });
+        });
+      }
+
+      function replay() {
+        // Bust the cache param so both start at the same instant.
+        const t = Date.now();
+        iframes.forEach((f) => (f.src = f.dataset.src + '&t=' + t));
+      }
+
+      document.querySelectorAll('[data-mode]').forEach((b) =>
+        b.addEventListener('click', () => {
+          mode = b.dataset.mode;
+          document.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+          layout();
+          replay();
+        })
+      );
+      document.getElementById('replay').addEventListener('click', replay);
+      new ResizeObserver(layout).observe(document.body);
+      layout();
+      replay();
+    </script>
+  </body>
+</html>

@@ -26,7 +26,7 @@
 
 .locked .serif {
   opacity: 1;
-  animation: settle 0.5s var(--ease-out) both;
+  animation: settle 0.8s var(--ease-out) both;
 }
 
 @keyframes settle {
@@ -52,6 +52,11 @@
   font-size: 0.5em;
   font-weight: 400;
   opacity: 0.75;
+}
+
+.instant .serif {
+  opacity: 1;
+  animation: none;
 }
 
 /* Touch sweep — animated on the wrapper and inherited by the serif glyph, so

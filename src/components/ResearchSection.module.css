@@ -211,6 +211,17 @@
     grid-template-columns: 1fr auto auto;
     gap: 0.75rem;
     padding: 0.9rem 0;
+    transition: color 0.2s ease, padding-left var(--dur-base) var(--ease-out);
+  }
+
+  /* With no left padding on phones the accent bar touched the text; an open
+     row now indents its whole contents clear of the bar. */
+  .open .rowHeader {
+    padding-left: 1.1rem;
+  }
+
+  .open .rowTitle {
+    transform: none;
   }
 
   .rowId,
@@ -225,6 +236,12 @@
 
   .detailInner {
     padding-left: 0;
+    transition: padding-left var(--dur-base) var(--ease-out);
+  }
+
+  .open .detailInner {
+    padding-left: 1.1rem;
+    padding-bottom: 1.25rem;
   }
 
   .links {

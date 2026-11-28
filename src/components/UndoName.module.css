@@ -1,0 +1,69 @@
+/* Matches CompileName's type so the hand-off at the end is seamless. */
+.name {
+  font-family: var(--font-name);
+  font-weight: 300;
+  line-height: 0.9;
+  text-transform: lowercase;
+}
+
+.word {
+  display: block;
+  white-space: nowrap;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.045em;
+  min-width: 2px;
+  height: 0.78em;
+  margin-left: 0.04em;
+  vertical-align: -0.04em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.selection {
+  background: rgba(217, 138, 167, 0.4);
+  color: #fff;
+}
+
+.keycap {
+  display: inline-block;
+  margin-left: 0.35em;
+  padding: 0.3em 0.5em 0.25em;
+  font-family: var(--font-mono);
+  font-size: max(0.24em, 11px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: 0.55em;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  text-shadow: none;
+  animation: press 0.35s var(--ease-out) both;
+}
+
+@keyframes press {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.92);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(1px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

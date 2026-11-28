@@ -1,6 +1,16 @@
 import { useEffect, useRef } from 'react'
 import { profile } from '../data/profile'
 import CompileName from './CompileName'
+import UndoName from './UndoName'
+
+// Which name intro to play. `?intro=undo` previews the typing variant;
+// anything else uses the compile reveal.
+const INTRO = new URLSearchParams(window.location.search).get('intro') === 'undo' ? UndoName : CompileName
+
+const NAME_WORDS = [
+  { text: 'varun', className: styles.firstName },
+  { text: 'gangadharan', className: styles.lastName },
+]
 import styles from './HeroIndex.module.css'
 
 export default function HeroIndex() {
@@ -28,14 +38,7 @@ export default function HeroIndex() {
           <div className={styles.portraitOverlay} />
         </div>
         {/* Name overlaid on portrait for editorial effect */}
-        <CompileName
-          className={styles.nameOverlay}
-          label={profile.name}
-          words={[
-            { text: 'varun', className: styles.firstName },
-            { text: 'gangadharan', className: styles.lastName },
-          ]}
-        />
+        <INTRO className={styles.nameOverlay} label={profile.name} words={NAME_WORDS} />
       </div>
 
       {/* Metadata rail below */}

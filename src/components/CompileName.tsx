@@ -14,12 +14,17 @@ interface Props {
   className?: string
   /** ms before the first glyph appears */
   delay?: number
+  /** Skip the reveal and render the finished name (keeps the weight wave). */
+  instant?: boolean
 }
 
-const APPEAR_STAGGER = 22 // ms between glyphs appearing
-const LOCK_STAGGER = 48 // ms between letters locking into the serif
-const MIN_HOLD = 160
-const HOLD_JITTER = 140
+// Paced to take ~2.8s: long enough for the glyphs to read as terminal output
+// before each letter resolves.
+const APPEAR_STAGGER = 55 // ms between glyphs appearing
+const LOCK_STAGGER = 115 // ms between letters locking into the serif
+const MIN_HOLD = 520
+const HOLD_JITTER = 320
+const GLYPH_SWAP = 75 // ms between glyph changes
 const MIN_WEIGHT = 300
 const MAX_WEIGHT = 650
 const WAVE_RADIUS = 140 // px of cursor influence
@@ -29,7 +34,7 @@ const WAVE_RADIUS = 140 // px of cursor influence
  * letter locks left-to-right into the display serif. Afterwards a variable-font
  * weight wave follows the cursor (or sweeps once on tap for touch screens).
  */
-export default function CompileName({ words, label, className, delay = 250 }: Props) {
+export default function CompileName({ words, label, className, delay = 350, instant = false }: Props) {
   // Keyed on the text, not the array identity: parent re-renders (e.g. a theme
   // switch) must not replay the reveal.
   const textKey = words.map((w) => w.text).join('|')
@@ -49,21 +54,22 @@ export default function CompileName({ words, label, className, delay = 250 }: Pr
   )
 
   const reduced = useRef(prefersReducedMotion()).current
-  const [elapsed, setElapsed] = useState(reduced ? Infinity : 0)
+  const skipReveal = reduced || instant
+  const [elapsed, setElapsed] = useState(skipReveal ? Infinity : 0)
   const [glyphs, setGlyphs] = useState(() => letters.map(randomGlyph))
   const [waving, setWaving] = useState(false)
   const letterRefs = useRef<(HTMLSpanElement | null)[]>([])
   const done = elapsed >= Math.max(...lockAt)
 
   useEffect(() => {
-    if (reduced) return
+    if (skipReveal) return
     let raf = 0
     let lastSwap = 0
     const start = performance.now()
     const end = Math.max(...lockAt)
     const tick = (now: number) => {
       const t = now - start
-      if (now - lastSwap > 55) {
+      if (now - lastSwap > GLYPH_SWAP) {
         setGlyphs(letters.map(randomGlyph))
         lastSwap = now
       }
@@ -72,7 +78,7 @@ export default function CompileName({ words, label, className, delay = 250 }: Pr
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [reduced, letters, lockAt])
+  }, [skipReveal, letters, lockAt])
 
   // ── Weight wave (fine pointers only) ──
   const onPointerMove = (e: React.PointerEvent) => {
@@ -100,7 +106,7 @@ export default function CompileName({ words, label, className, delay = 250 }: Pr
   let index = -1
   return (
     <h1
-      className={`${styles.name} ${waving ? styles.waving : ''} ${className ?? ''}`}
+      className={`${styles.name} ${waving ? styles.waving : ''} ${instant ? styles.instant : ''} ${className ?? ''}`}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       onPointerUp={onPointerUp}
