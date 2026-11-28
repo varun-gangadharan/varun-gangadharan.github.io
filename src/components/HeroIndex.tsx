@@ -3,9 +3,9 @@ import { profile } from '../data/profile'
 import CompileName from './CompileName'
 import UndoName from './UndoName'
 
-// Which name intro to play. `?intro=undo` previews the typing variant;
-// anything else uses the compile reveal.
-const INTRO = new URLSearchParams(window.location.search).get('intro') === 'undo' ? UndoName : CompileName
+// The typing "Undo" intro is the default; `?intro=compile` previews the
+// glyph-to-serif alternative.
+const INTRO = new URLSearchParams(window.location.search).get('intro') === 'compile' ? CompileName : UndoName
 
 const NAME_WORDS = [
   { text: 'varun', className: styles.firstName },
