@@ -25,7 +25,7 @@ export const profile = {
         'Extended it into a JWT-secured REST API (OAuth2, Microsoft Entra, JWKS validation) for programmatic key delivery to an internal LLM gateway.',
         'Solo-built an 8-spec Playwright E2E suite with automated Entra MFA login — the service’s first test coverage, running in CI to catch UI regressions before they ship.',
         'Instrumented Prometheus metrics and built Grafana dashboards for full production observability, unprompted, after shipping with zero monitoring in place.',
-        'Won a cyber security review by replacing a requested SSO redirect with a first-principles argument: 128-bit IDs, single-use tokens, 5-minute TTLs.',
+        'Resolved a cyber security risk exception with a first-principles design argument — 128-bit IDs, single-use tokens, 5-minute TTLs — preserving frictionless one-click retrieval.',
       ],
     },
   ] as Experience[],
