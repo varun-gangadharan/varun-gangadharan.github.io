@@ -1,6 +1,9 @@
 import { profile } from '../data/profile'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import styles from './ResumeSection.module.css'
+import ScrambleText from './ScrambleText'
+import RichText from './RichText'
+import LinkArrow from './LinkArrow'
 
 export default function ResumeSection() {
   const sectionRef = useScrollReveal<HTMLDivElement>()
@@ -8,7 +11,7 @@ export default function ResumeSection() {
   return (
     <section id="resume" className="section-border section-pad">
       <div className="container" ref={sectionRef}>
-        <h2 className={styles.sectionLabel}>04 / Resume</h2>
+        <ScrambleText as="h2" className={styles.sectionLabel} text="04 / Resume" />
 
         <p className={styles.statement}>
           Software engineer focused on backend systems, secrets infrastructure, and AI integrations — looking for a small, in-person team where I own a production platform end to end.
@@ -18,21 +21,26 @@ export default function ResumeSection() {
           <div className={styles.experienceBlock}>
             <h3 className={styles.experienceHeading}>Experience</h3>
             {profile.experience.map((exp) => (
-              <div key={exp.company} className={styles.experienceItem}>
-                <div className={styles.experienceHeader}>
-                  <span className={styles.experienceRole}>
+              <article key={exp.company} className={styles.experienceItem}>
+                <header className={styles.experienceMeta}>
+                  <p className={styles.company}>{exp.company}</p>
+                  <p className={styles.role}>
                     {exp.title}
-                  </span>
-                  <span className={styles.experienceDates}>{exp.dates}</span>
-                </div>
-                <ul className={styles.experienceList}>
-                  {exp.highlights.map((point) => (
-                    <li key={point} className={styles.experienceHighlight}>
-                      {point}
+                    {exp.team && <span className={styles.team}>{exp.team}</span>}
+                  </p>
+                  <p className={styles.experienceDates}>{exp.dates}</p>
+                </header>
+                <ul className={styles.highlights}>
+                  {exp.highlights.map((h) => (
+                    <li key={h.label} className={styles.highlight}>
+                      <span className={styles.highlightLabel}>{h.label}</span>
+                      <p className={styles.highlightText}>
+                        <RichText text={h.text} />
+                      </p>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </article>
             ))}
           </div>
         )}
@@ -52,8 +60,9 @@ export default function ResumeSection() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.action}
+            data-arrow
           >
-            View PDF <span>&rarr;</span>
+            View PDF <LinkArrow external={false} />
           </a>
           <a
             href={profile.resumePdf}

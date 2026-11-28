@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { profile } from '../data/profile'
+import CompileName from './CompileName'
 import styles from './HeroIndex.module.css'
 
 export default function HeroIndex() {
@@ -27,10 +28,14 @@ export default function HeroIndex() {
           <div className={styles.portraitOverlay} />
         </div>
         {/* Name overlaid on portrait for editorial effect */}
-        <h1 className={styles.nameOverlay}>
-          <span className={styles.firstName}>Varun</span>
-          <span className={styles.lastName}>Gangadharan</span>
-        </h1>
+        <CompileName
+          className={styles.nameOverlay}
+          label={profile.name}
+          words={[
+            { text: 'varun', className: styles.firstName },
+            { text: 'gangadharan', className: styles.lastName },
+          ]}
+        />
       </div>
 
       {/* Metadata rail below */}

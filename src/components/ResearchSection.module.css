@@ -48,11 +48,11 @@
 }
 
 .rowHeader:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .open .rowHeader {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rowId {
@@ -84,11 +84,53 @@
   color: var(--muted);
 }
 
+.rowTitle {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .row:hover .rowTitle {
+    transform: translateX(6px);
+  }
+}
+
+.open .rowTitle {
+  transform: translateX(6px);
+}
+
+/* +/− drawn from two bars: the vertical one rotates flat when open. */
 .rowArrow {
-  font-size: 18px;
-  font-weight: 300;
-  text-align: center;
+  position: relative;
+  justify-self: center;
+  width: 11px;
+  height: 11px;
   color: var(--muted);
+}
+
+.rowArrow::before,
+.rowArrow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: currentColor;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.rowArrow::after {
+  transform: rotate(90deg);
+}
+
+.open .rowArrow::after {
+  transform: rotate(0deg);
+}
+
+.rowHeader:hover .rowArrow,
+.open .rowArrow {
+  color: var(--accent-text);
 }
 
 .rowDetail {
@@ -109,6 +151,24 @@
 .open .detailInner {
   padding-bottom: 1.5rem;
 }
+
+/* Detail contents rise in one after another when a row opens; closing is
+   instant so the collapse never waits on them. */
+.detailInner > * {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.open .detailInner > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease, transform 0.5s var(--ease-out);
+}
+
+.open .detailInner > :nth-child(1) { transition-delay: 80ms; }
+.open .detailInner > :nth-child(2) { transition-delay: 150ms; }
+.open .detailInner > :nth-child(3) { transition-delay: 220ms; }
 
 .summary {
   font-size: 15px;
@@ -137,17 +197,10 @@
 }
 
 .paperLink:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
-.linkArrow {
-  font-size: 14px;
-  transition: transform 0.2s ease;
-}
 
-.paperLink:hover .linkArrow {
-  transform: translateX(3px);
-}
 
 @media (max-width: 736px) {
   .sectionLabel {
@@ -169,9 +222,6 @@
     font-size: 19px;
   }
 
-  .rowArrow {
-    width: 1.25rem;
-  }
 
   .detailInner {
     padding-left: 0;

@@ -28,6 +28,7 @@
 }
 
 .filters {
+  position: relative;
   display: flex;
   gap: 0.25rem;
   flex-wrap: wrap;
@@ -50,8 +51,16 @@
 
 .filterActive {
   color: var(--text);
-  border-color: var(--text);
   position: relative;
+}
+
+.filterPill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1px solid var(--text);
+  pointer-events: none;
+  transition: transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out);
 }
 
 .filterActive::after {
@@ -77,8 +86,8 @@
 }
 
 .expandButton:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent-text);
 }
 
 /* List */
@@ -123,11 +132,11 @@
 }
 
 .rowHeader:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .open .rowHeader {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rowId {
@@ -159,11 +168,53 @@
   color: var(--muted);
 }
 
+.rowTitle {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .row:hover .rowTitle {
+    transform: translateX(6px);
+  }
+}
+
+.open .rowTitle {
+  transform: translateX(6px);
+}
+
+/* +/− drawn from two bars: the vertical one rotates flat when open. */
 .rowArrow {
-  font-size: 18px;
-  font-weight: 300;
-  text-align: center;
+  position: relative;
+  justify-self: center;
+  width: 11px;
+  height: 11px;
   color: var(--muted);
+}
+
+.rowArrow::before,
+.rowArrow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: currentColor;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.rowArrow::after {
+  transform: rotate(90deg);
+}
+
+.open .rowArrow::after {
+  transform: rotate(0deg);
+}
+
+.rowHeader:hover .rowArrow,
+.open .rowArrow {
+  color: var(--accent-text);
 }
 
 /* Detail panel */
@@ -186,6 +237,24 @@
   padding-bottom: 1.5rem;
 }
 
+/* Detail contents rise in one after another when a row opens; closing is
+   instant so the collapse never waits on them. */
+.detailInner > * {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.open .detailInner > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease, transform 0.5s var(--ease-out);
+}
+
+.open .detailInner > :nth-child(1) { transition-delay: 80ms; }
+.open .detailInner > :nth-child(2) { transition-delay: 150ms; }
+.open .detailInner > :nth-child(3) { transition-delay: 220ms; }
+
 .summary {
   font-size: 15px;
   font-weight: 300;
@@ -203,6 +272,9 @@
 }
 
 .stackItem {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.08em;
@@ -210,6 +282,13 @@
   color: var(--muted);
   padding: 0.2rem 0.5rem;
   border: 1px solid var(--line);
+}
+
+.open .stackItem {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s ease, transform 0.45s var(--ease-out);
+  transition-delay: calc(170ms + var(--i) * 35ms);
 }
 
 .links {
@@ -230,17 +309,10 @@
 }
 
 .projectLink:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
-.linkArrow {
-  font-size: 14px;
-  transition: transform 0.2s ease;
-}
 
-.projectLink:hover .linkArrow {
-  transform: translateX(3px);
-}
 
 @media (max-width: 736px) {
   .header {
@@ -279,9 +351,6 @@
     font-size: 19px;
   }
 
-  .rowArrow {
-    width: 1.25rem;
-  }
 
   .detailInner {
     padding-left: 0;

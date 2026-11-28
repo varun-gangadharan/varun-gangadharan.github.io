@@ -21,6 +21,7 @@
 }
 
 .links {
+  position: relative;
   display: flex;
   gap: var(--space-md);
 }
@@ -38,32 +39,24 @@
   position: relative;
 }
 
-.link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transition: transform 0.3s ease;
-}
-
 .link:hover {
   color: var(--text);
-}
-
-.link:hover::after {
-  transform: scaleX(1);
 }
 
 .active {
   color: var(--text);
 }
 
-.active::after {
-  transform: scaleX(1);
+/* One underline that slides between links instead of each link drawing its
+   own. */
+.indicator {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--accent);
+  pointer-events: none;
+  transition: transform var(--dur-slow) var(--ease-out), width var(--dur-slow) var(--ease-out);
 }
 
 .toggle {
@@ -106,7 +99,7 @@
     white-space: nowrap;
   }
 
-  .link::after {
+  .indicator {
     bottom: 0.65rem;
   }
 

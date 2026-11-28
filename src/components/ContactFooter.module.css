@@ -16,17 +16,46 @@
   margin-bottom: var(--space-xl);
 }
 
+.emailRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: var(--space-md);
+}
+
 .email {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-size: clamp(1.75rem, 4.5vw, 3.5rem);
   font-weight: 300;
-  display: block;
-  margin-bottom: var(--space-md);
+  line-height: 1.1;
   transition: color 0.2s ease;
 }
 
+.copy {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.copy:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.copied,
+.copied:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
 .email:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .links {
@@ -45,7 +74,7 @@
 }
 
 .links a:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .sep {
@@ -76,8 +105,12 @@
   }
 
   .email {
-    font-size: 1.25rem;
+    font-size: clamp(1.4rem, 6.2vw, 1.75rem);
     word-break: break-word;
+  }
+
+  .copy {
+    padding: 0.6rem 0.9rem;
   }
 
   /* Wrapping left a dangling separator at the end of a line. */

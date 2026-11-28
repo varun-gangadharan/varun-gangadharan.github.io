@@ -1,16 +1,77 @@
+import { useRef, useState } from 'react'
 import { profile } from '../data/profile'
+import { useScramble } from '../hooks/useScramble'
 import styles from './ContactFooter.module.css'
+import ScrambleText from './ScrambleText'
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    // Older Safari / unfocused documents: fall back to a hidden textarea.
+    const ta = document.createElement('textarea')
+    ta.value = text
+    ta.setAttribute('readonly', '')
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    const ok = document.execCommand('copy')
+    ta.remove()
+    return ok
+  }
+}
+
+function CopyEmailButton() {
+  const [copied, setCopied] = useState(false)
+  const [label, play] = useScramble('Copy')
+  const timer = useRef<number>()
+
+  const copy = async () => {
+    if (!(await copyText(profile.email))) return
+    setCopied(true)
+    play('Copied')
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => {
+      setCopied(false)
+      play('Copy')
+    }, 1800)
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        className={`${styles.copy} ${copied ? styles.copied : ''}`}
+        onClick={copy}
+        aria-label="Copy email address"
+      >
+        <span aria-hidden="true" className="scramble">
+          <span className="scramble-size">Copied</span>
+          <span>{label}</span>
+        </span>
+      </button>
+      <span className="sr-only" role="status">
+        {copied ? 'Email copied to clipboard' : ''}
+      </span>
+    </>
+  )
+}
 
 export default function ContactFooter() {
   return (
     <footer id="contact" className={`section-border ${styles.footer}`}>
       <div className="container">
-        <h2 className={styles.sectionLabel}>05 / Contact</h2>
+        <ScrambleText as="h2" className={styles.sectionLabel} text="05 / Contact" />
 
         <div className={styles.content}>
-          <a href={`mailto:${profile.email}`} className={styles.email}>
-            {profile.email}
-          </a>
+          <div className={styles.emailRow}>
+            <a href={`mailto:${profile.email}`} className={styles.email}>
+              {profile.email}
+            </a>
+            <CopyEmailButton />
+          </div>
 
           <div className={styles.links}>
             <a href={profile.phoneHref}>{profile.phone}</a>
@@ -30,7 +91,7 @@ export default function ContactFooter() {
         </div>
 
         <p className={styles.colophon}>
-          Varun Gangadharan / Selected Works / 2026
+          Varun Gangadharan / Selected Works / {new Date().getFullYear()}
         </p>
       </div>
     </footer>

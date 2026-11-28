@@ -34,3 +34,7 @@ GitHub Actions (`.github/workflows/deploy.yml`) builds and deploys `dist/` to Gi
 - Section labels use `XX / Name` format (e.g., "02 / Archive")
 - Project/research data uses expandable row pattern — tap/click to reveal details inline
 - Scroll reveal animations via `src/hooks/useScrollReveal.ts` using IntersectionObserver, with `prefers-reduced-motion` fallback
+- Motion tokens (`--ease-out`, `--dur-*`) live in `variables.css`; every effect must no-op under `prefers-reduced-motion`
+- `CompileName` (hero glyph→serif reveal + variable-weight wave), `ScrambleText`/`useScramble` (decode effect for labels, nav, copy button), `RichText` (counts up `N+` metrics in copy), `LinkArrow` (sliding hover arrow; links using it carry `data-arrow` to skip the global ↗)
+- Theme switch uses a View Transitions circular wipe from the toggle (`App.tsx`), falling back to an instant swap
+- Light-mode pink text uses `--accent-text` (AA contrast); `--accent` is for lines and fills

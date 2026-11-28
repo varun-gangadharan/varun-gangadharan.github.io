@@ -1,0 +1,80 @@
+.name {
+  font-family: var(--font-name);
+  font-weight: 300;
+  line-height: 0.9;
+  text-transform: lowercase;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.word {
+  display: block;
+  white-space: nowrap;
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+}
+
+/* The serif glyph always occupies its final width, so nothing reflows while
+   the monospace placeholder sits on top of it. */
+.serif {
+  display: inline-block;
+  opacity: 0;
+  transition: font-weight 0.35s var(--ease-out);
+}
+
+.locked .serif {
+  opacity: 1;
+  animation: settle 0.5s var(--ease-out) both;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.12em);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.glyph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.5em;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+/* Touch sweep — animated on the wrapper and inherited by the serif glyph, so
+   the serif's own settle animation is never swapped out and replayed. */
+.waving .letter {
+  animation: wave 0.7s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    font-weight: 300;
+  }
+  40% {
+    font-weight: 650;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serif,
+  .locked .serif {
+    opacity: 1;
+    animation: none;
+  }
+}

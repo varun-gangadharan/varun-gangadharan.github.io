@@ -31,7 +31,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 a:focus-visible {
@@ -63,6 +63,18 @@ button:focus-visible {
 }
 
 /* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .meta {
   font-family: var(--font-sans);
   font-size: 11px;
@@ -80,6 +92,81 @@ button:focus-visible {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--space-md);
+}
+
+/* Scramble text: both layers share one grid cell; the hidden final text sets
+   the size. */
+.scramble {
+  display: inline-grid;
+}
+
+.scramble > * {
+  grid-area: 1 / 1;
+  white-space: pre;
+}
+
+.scramble-size {
+  visibility: hidden;
+}
+
+/* Metrics counted up by <RichText>: full-strength text against muted copy. */
+.metric {
+  color: var(--text);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sliding link arrow (<LinkArrow>) */
+.arrow-slide {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.arrow-slide > span {
+  grid-area: 1 / 1;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.arrow-slide > span:last-child {
+  transform: translateX(-110%);
+}
+
+.arrow-diag > span:last-child {
+  transform: translate(-110%, 110%);
+}
+
+a:hover .arrow-slide > span:first-child,
+a:focus-visible .arrow-slide > span:first-child {
+  transform: translateX(110%);
+}
+
+a:hover .arrow-diag > span:first-child,
+a:focus-visible .arrow-diag > span:first-child {
+  transform: translate(110%, -110%);
+}
+
+a:hover .arrow-slide > span:last-child,
+a:focus-visible .arrow-slide > span:last-child {
+  transform: none;
+}
+
+/* Theme wipe (View Transitions). The JS animates a clip-path on the new
+   snapshot; the default cross-fade is switched off so only the circle moves. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Colour transitions would otherwise play inside the new snapshot and muddy
+   the wipe edge. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }
 
 /* Reduced motion */
@@ -122,7 +209,7 @@ body::after {
 }
 
 /* External link marker with signal red */
-a[target="_blank"]::after {
+a[target="_blank"]:not([data-arrow])::after {
   content: '\2197';
   font-size: 0.7em;
   margin-left: 0.2em;
@@ -131,7 +218,7 @@ a[target="_blank"]::after {
   transition: opacity 0.2s ease;
 }
 
-a[target="_blank"]:hover::after {
+a[target="_blank"]:not([data-arrow]):hover::after {
   opacity: 1;
 }
 

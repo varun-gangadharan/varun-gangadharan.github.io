@@ -3,6 +3,9 @@ import { research } from '../data/research'
 import type { ResearchPaper } from '../data/research'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import styles from './ResearchSection.module.css'
+import ScrambleText from './ScrambleText'
+import LinkArrow from './LinkArrow'
+import RichText from './RichText'
 
 function ResearchRow({ paper, isOpen, onToggle }: { paper: ResearchPaper; isOpen: boolean; onToggle: () => void }) {
   return (
@@ -17,7 +20,7 @@ function ResearchRow({ paper, isOpen, onToggle }: { paper: ResearchPaper; isOpen
         <span className={styles.rowTitle}>{paper.title}</span>
         <span className={styles.rowField}>{paper.field}</span>
         <span className={styles.rowYear}>{paper.year}</span>
-        <span className={styles.rowArrow}>{isOpen ? '\u2212' : '+'}</span>
+        <span className={styles.rowArrow} aria-hidden="true" />
       </button>
 
       <div
@@ -27,7 +30,7 @@ function ResearchRow({ paper, isOpen, onToggle }: { paper: ResearchPaper; isOpen
         aria-hidden={!isOpen}
       >
         <div className={styles.detailInner}>
-          <p className={styles.summary}>{paper.summary}</p>
+          <p className={styles.summary}><RichText text={paper.summary} /></p>
           <div className={styles.links}>
             {paper.links.map((link) => (
               <a
@@ -36,9 +39,10 @@ function ResearchRow({ paper, isOpen, onToggle }: { paper: ResearchPaper; isOpen
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.paperLink}
+                data-arrow
               >
                 {link.label}
-                <span className={styles.linkArrow}>&rarr;</span>
+                <LinkArrow external={link.url.startsWith('http')} />
               </a>
             ))}
           </div>
@@ -55,7 +59,7 @@ export default function ResearchSection() {
   return (
     <section id="research" className="section-border section-pad">
       <div className="container" ref={sectionRef}>
-        <h2 className={styles.sectionLabel}>03 / Research</h2>
+        <ScrambleText as="h2" className={styles.sectionLabel} text="03 / Research" />
 
         <div className={styles.list}>
           {research.map((paper) => (

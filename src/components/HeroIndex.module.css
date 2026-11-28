@@ -20,7 +20,8 @@
   width: 100%;
   opacity: 0;
   clip-path: inset(8% 0 8% 0);
-  transition: opacity 1.2s ease, clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Shorter than before: a 1.2s fade left phones staring at a blank band. */
+  transition: opacity 0.6s ease, clip-path 1s var(--ease-out);
 }
 
 .visible .portraitInner {
@@ -62,21 +63,10 @@
   right: var(--space-md);
   max-width: var(--max-width);
   margin: 0 auto;
-  font-family: var(--font-display);
-  font-weight: 300;
-  line-height: 0.9;
-  text-transform: lowercase;
   color: #FFFFFF;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s;
-}
-
-.visible .nameOverlay {
-  opacity: 1;
-  transform: translateY(0);
+  cursor: default;
+  user-select: none;
 }
 
 .firstName {
@@ -87,7 +77,8 @@
 .lastName {
   display: block;
   font-size: clamp(2rem, 6vw, 5rem);
-  color: var(--accent);
+  /* Sits on the dark photo gradient, so the light brand pink stays legible. */
+  color: #D98AA7;
 }
 
 /* ── Metadata rail ── */
@@ -157,7 +148,7 @@
 }
 
 .meta a:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .sep {
@@ -176,7 +167,7 @@
 }
 
 .phone:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .location {
