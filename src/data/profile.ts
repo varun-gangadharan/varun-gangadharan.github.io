@@ -22,7 +22,10 @@ export const profile = {
       dates: '2024 — Present',
       highlights: [
         'Built SecretShare, a Go service on Kubernetes for ephemeral credential handoffs — used company-wide by 4,000+ engineers.',
-        'Extended it into a JWT-secured API for programmatic key delivery to LLM pipelines, deployed via Terraform with Vault Agent sidecars on AKS.',
+        'Extended it into a JWT-secured REST API (OAuth2, Microsoft Entra, JWKS validation) for programmatic key delivery to an internal LLM gateway.',
+        'Solo-built an 8-spec Playwright E2E suite with automated Entra MFA login — the service’s first test coverage, running in CI to catch UI regressions before they ship.',
+        'Instrumented Prometheus metrics and built Grafana dashboards for full production observability, unprompted, after shipping with zero monitoring in place.',
+        'Won a cyber security review by replacing a requested SSO redirect with a first-principles argument: 128-bit IDs, single-use tokens, 5-minute TTLs.',
       ],
     },
   ] as Experience[],
