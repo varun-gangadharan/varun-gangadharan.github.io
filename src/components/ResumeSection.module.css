@@ -67,12 +67,29 @@
   flex-shrink: 0;
 }
 
-.experienceBlurb {
+.experienceList {
+  list-style: none;
+  max-width: 600px;
+}
+
+.experienceHighlight {
+  position: relative;
+  padding-left: 1rem;
   font-size: 14px;
   font-weight: 300;
-  line-height: 1.7;
+  line-height: 1.5;
   color: var(--muted);
-  max-width: 640px;
+}
+
+.experienceHighlight + .experienceHighlight {
+  margin-top: 0.4rem;
+}
+
+.experienceHighlight::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--line);
 }
 
 /* ── Skills ── */
@@ -156,9 +173,9 @@
     font-size: 18px;
   }
 
-  .experienceBlurb {
+  .experienceHighlight {
     font-size: 13px;
-    line-height: 1.65;
+    line-height: 1.55;
   }
 
   .skillGroups {

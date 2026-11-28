@@ -2,7 +2,7 @@ export interface Experience {
   company: string
   title: string
   dates: string
-  blurb: string
+  highlights: string[]
 }
 
 export const profile = {
@@ -20,8 +20,10 @@ export const profile = {
       company: 'GEICO',
       title: 'Software Engineer — Secrets Platform',
       dates: '2024 — Present',
-      blurb:
-        'Built SecretShare from zero-to-one: a Go service on Kubernetes using Vault response-wrapping for ephemeral, single-use credential handoffs — now used company-wide by 4,000+ engineers. Designed a JWT-secured REST API (Microsoft Entra, JWKS validation) for programmatic API-key delivery to LLM pipelines. Instrumented with Prometheus metrics and Grafana dashboards; deployed via Terraform and Vault Agent sidecars on AKS.',
+      highlights: [
+        'Built SecretShare, a Go service on Kubernetes for ephemeral credential handoffs — used company-wide by 4,000+ engineers.',
+        'Extended it into a JWT-secured API for programmatic key delivery to LLM pipelines, deployed via Terraform with Vault Agent sidecars on AKS.',
+      ],
     },
   ] as Experience[],
   skills: [

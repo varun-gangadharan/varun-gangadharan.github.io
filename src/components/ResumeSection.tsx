@@ -25,7 +25,13 @@ export default function ResumeSection() {
                   </span>
                   <span className={styles.experienceDates}>{exp.dates}</span>
                 </div>
-                <p className={styles.experienceBlurb}>{exp.blurb}</p>
+                <ul className={styles.experienceList}>
+                  {exp.highlights.map((point) => (
+                    <li key={point} className={styles.experienceHighlight}>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
