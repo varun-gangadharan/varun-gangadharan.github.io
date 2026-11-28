@@ -3,6 +3,7 @@ import { profile } from '../data/profile'
 import { useScramble } from '../hooks/useScramble'
 import styles from './ContactFooter.module.css'
 import ScrambleText from './ScrambleText'
+import LinkArrow from './LinkArrow'
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -89,6 +90,13 @@ export default function ContactFooter() {
             </a>
           </div>
         </div>
+
+        <a href="#/running" className={styles.offClock} data-arrow>
+          <span className={styles.offClockLabel}>Off the clock</span>
+          <span className={styles.offClockLine}>
+            I run marathons too. Usually tired, chasing a sub-3. <LinkArrow external={false} />
+          </span>
+        </a>
 
         <p className={styles.colophon}>
           Varun Gangadharan / Selected Works / {new Date().getFullYear()}

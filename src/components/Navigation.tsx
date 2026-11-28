@@ -97,6 +97,10 @@ export default function Navigation({ theme, onToggleTheme }: Props) {
             />
           )}
         </div>
+        <a href="#/running" className={styles.run} aria-label="Running: races and training">
+          <span className={styles.runDot} aria-hidden="true" />
+          <ScrambleText text="Run" trigger="hover" />
+        </a>
         <button
           className={styles.toggle}
           onClick={(e) => {

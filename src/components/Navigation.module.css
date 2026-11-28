@@ -73,6 +73,38 @@
   color: var(--text);
 }
 
+/* Doorway to the running pane: sits beside the theme toggle, with a small
+   orange dot so it reads as a different kind of link. */
+.run {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.25rem 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.run:hover {
+  color: var(--text);
+}
+
+.runDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8642c;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.run:hover .runDot {
+  transform: scale(1.5);
+}
+
 @media (max-width: 736px) {
   /* All five labels plus the theme toggle did not fit at 390px, so CONTACT
      was clipped under the toggle. Tighter type + gaps make the row fit. */
@@ -117,5 +149,19 @@
     content: '\25D1';
     font-size: 15px;
     line-height: 1;
+  }
+
+  /* No room for the word next to five section labels: the dot alone is the
+     doorway here (aria-label carries the name). */
+  .run {
+    font-size: 0;
+    gap: 0;
+    padding: 0.9rem 0.2rem 0.9rem 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .runDot {
+    width: 7px;
+    height: 7px;
   }
 }

@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 import { flushSync } from 'react-dom'
-import { prefersReducedMotion } from './hooks/useMotion'
+import { circularWipe } from './hooks/circularWipe'
+import { useRunningRoute } from './hooks/useRunningRoute'
 import Navigation from './components/Navigation'
 import HeroIndex from './components/HeroIndex'
 import ArchiveSection from './components/ArchiveSection'
 import ResearchSection from './components/ResearchSection'
 import ResumeSection from './components/ResumeSection'
 import ContactFooter from './components/ContactFooter'
+import RunningPane from './components/running/RunningPane'
 
 function getInitialTheme(): 'light' | 'dark' {
   const stored = localStorage.getItem('theme')
@@ -17,6 +19,7 @@ function getInitialTheme(): 'light' | 'dark' {
 
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme)
+  const running = useRunningRoute()
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -29,29 +32,10 @@ export default function App() {
    */
   const toggleTheme = (origin?: { x: number; y: number }) => {
     const next = theme === 'light' ? 'dark' : 'light'
-    const apply = () => {
+    circularWipe(() => {
       flushSync(() => setTheme(next))
       document.documentElement.setAttribute('data-theme', next)
-    }
-
-    if (!document.startViewTransition || prefersReducedMotion() || !origin) {
-      apply()
-      return
-    }
-
-    const { x, y } = origin
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-    const root = document.documentElement
-    root.classList.add('theme-switching')
-
-    const transition = document.startViewTransition(apply)
-    transition.ready.then(() => {
-      root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' },
-      )
-    })
-    transition.finished.finally(() => root.classList.remove('theme-switching'))
+    }, origin)
   }
 
   return (
@@ -64,6 +48,7 @@ export default function App() {
         <ResumeSection />
         <ContactFooter />
       </main>
+      {running.open && <RunningPane onClose={running.close} />}
     </>
   )
 }
