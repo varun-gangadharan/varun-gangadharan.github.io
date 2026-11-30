@@ -1,11 +1,11 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-30",
   "source": "garmin",
   "year": 2026,
-  "yearMiles": 2429,
-  "loggedMiles": 5224,
+  "yearMiles": 2446,
+  "loggedMiles": 5240,
   "loggedSince": "2024-05-21",
-  "runs": 754,
+  "runs": 756,
   "peakWeek": 73.6,
   "trainingBests": {
     "Mile": {
@@ -155,7 +155,8 @@
       56.3,
       60.3,
       63.4,
-      49.8
+      66.1,
+      0.0
     ]
   }
 }
